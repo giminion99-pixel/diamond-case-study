@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>天然鑽與人工鑽 Case Study</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:rgba(10,31,68,.1)}
+html{overflow-x:clip;-webkit-text-size-adjust:100%}
+body{margin:0;overflow-x:clip;background:#fff;color:#0A1F44;font:17px/1.65 "PingFang HK","Microsoft JhengHei",system-ui,sans-serif}
+main{max-width:1040px;margin:auto;padding:40px max(20px,env(safe-area-inset-right)) max(72px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left))}
+h1,h2{font-family:"Songti TC","PMingLiU",serif;font-weight:500;line-height:1.3;margin:0}
+h1{font-size:36px}h2{font-size:28px}
+.intro{margin:12px 0 0}
+article{display:grid;grid-template-columns:1fr 1fr;gap:40px;padding:44px 0;border-bottom:1px solid #ddd8cd}
+img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.own{cursor:zoom-in;touch-action:manipulation}
+.cap{font-size:14px;color:#5a6275;margin:8px 0 0}
+dl{margin:18px 0 0}dt{font-size:14px;color:#5a6275}dd{margin:0 0 16px;overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%}td{padding:8px 0;border-bottom:1px solid #ece8df}td:last-child{text-align:right;font-weight:600;white-space:nowrap}
+.off{padding-top:44px}.off h3{font-size:20px;margin:28px 0 4px}.off td{vertical-align:top;padding-right:16px;width:40%}.off td:last-child{width:auto;text-align:right;font-weight:400;padding-right:0;white-space:nowrap}.off td a{padding:0}.none{aspect-ratio:1;display:grid;place-items:center;background:#f6f3ec;color:#5a6275}.gap{margin:10px 0 0}
+a{color:inherit;text-underline-offset:4px;display:inline-block;padding:6px 0;touch-action:manipulation}
+.bgal{margin-top:10px}
+.bgal-main{position:relative;display:inline-block;width:220px;max-width:100%;border:1px solid #ece8df;background:#fff;cursor:zoom-in;touch-action:pan-y;user-select:none}
+.bgal.sm .bgal-main{width:136px}
+.bgal.lg{margin-top:0}
+.bgal.lg .bgal-main{display:block;width:100%}
+.bgal.lg .thumb{width:64px;height:64px}
+.bgal-main img{object-fit:contain;background:#fff}
+.bgal-badge{position:absolute;right:6px;bottom:6px;background:rgba(10,31,68,.78);color:#fff;font-size:12px;line-height:1;padding:5px 8px;border-radius:3px;pointer-events:none}
+.thumbs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.thumb{flex:0 0 auto;padding:0;border:2px solid #ece8df;background:#fff;width:48px;height:48px;cursor:pointer;overflow:hidden;border-radius:3px;transition:border-color .15s;touch-action:manipulation}
+.bgal.sm .thumb{width:40px;height:40px}
+.thumb img{width:100%;height:100%;object-fit:contain;background:#fff}
+.thumb.on{border-color:#0A1F44}
+.thumb:hover{border-color:#5a6275}
+.lb{position:fixed;inset:0;z-index:1000;height:100dvh;background:rgba(10,31,68,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:max(56px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));overscroll-behavior:contain;touch-action:none}
+.lb[hidden]{display:none}
+.lb-stage{position:relative;display:flex;align-items:center;justify-content:center;width:100%;max-width:860px;flex:1;min-height:0}
+.lb-img{width:auto;height:auto;max-width:min(86vw,740px);max-height:68dvh;aspect-ratio:auto;object-fit:contain;background:#fff;border-radius:4px;box-shadow:0 12px 40px rgba(0,0,0,.35)}
+.lb-btn{position:absolute;z-index:2;border:1px solid rgba(255,255,255,.3);background:rgba(10,31,68,.72);color:#fff;width:44px;height:44px;border-radius:50%;font-size:26px;line-height:1;cursor:pointer;display:grid;place-items:center;transition:background .15s;touch-action:manipulation}
+.lb-btn:hover,.lb-btn:active{background:rgba(10,31,68,.95)}
+.lb-close{position:fixed;top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));font-size:28px}
+.lb-prev{left:4px}.lb-next{right:4px}
+.lb-btn[hidden]{display:none}
+.lb-meta{color:#fff;text-align:center;margin-top:12px;width:100%;max-width:740px}
+.lb-cap{font-size:15px;margin:0}
+.lb-cnt{font-size:13px;color:#cfd6e4;margin:4px 0 0}
+.lb-thumbs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:10px}
+.lb-thumbs .thumb{width:46px;height:46px;border-color:rgba(255,255,255,.35)}
+.lb-thumbs .thumb.on{border-color:#fff}
+@media(max-width:700px){
+  body{font-size:16px}
+  main{padding:24px max(16px,env(safe-area-inset-right)) max(56px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+  h1{font-size:28px}h2{font-size:23px}
+  article{grid-template-columns:1fr;gap:20px;padding:28px 0}
+  .bgal.lg .thumb{width:54px;height:54px}
+  .off{padding-top:28px}
+  .off table,.off tbody,.off tr,.off td{display:block;width:100%;padding-right:0}
+  .off tr{padding:16px 0;border-bottom:1px solid #ece8df}
+  .off td{border:0;padding:4px 0;white-space:normal}
+  .off td:first-child{font-weight:600}
+  .off td:last-child{text-align:left}
+  .off td a{padding:8px 0}
+  .bgal.sm .bgal-main{display:block;width:100%;max-width:260px}
+  .bgal.sm .thumb{width:48px;height:48px}
+  .lb-img{max-width:94vw;max-height:58dvh}
+  .lb-cap{font-size:14px}
+  .lb-thumbs{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:2px 4px}
+  .lb-thumbs .thumb{width:48px;height:48px}
+}
+</style>
+</head>
+<body>
+<main>
+<h1>天然鑽與人工鑽 Case Study</h1>
+<p class="intro">標明「品牌官網相」嘅係品牌正貨參考圖，我哋嘅貨並非品牌出品。頁面價錢全部係我哋嘅售價；除咗寫明「天然鑽」，其他都係人工鑽。品牌官網 link 俾大家對比。</p>
+<div id="list"></div>
+<section class="off"><h2>其他品牌官網正貨</h2><p class="intro">以下只係品牌正貨資料，取自官網簡介。實際價錢請睇官網。</p><div id="off"></div></section>
+</main>
+<div id="lb" class="lb" hidden role="dialog" aria-modal="true" aria-label="相片放大檢視">
+  <button type="button" class="lb-btn lb-close" aria-label="關閉">&times;</button>
+  <div class="lb-stage">
+    <button type="button" class="lb-btn lb-prev" aria-label="上一張">&#8249;</button>
+    <img id="lb-img" class="lb-img" src="" alt="">
+    <button type="button" class="lb-btn lb-next" aria-label="下一張">&#8250;</button>
+  </div>
+  <div class="lb-meta">
+    <p id="lb-cap" class="lb-cap"></p>
+    <p id="lb-cnt" class="lb-cnt"></p>
+    <div id="lb-thumbs" class="lb-thumbs"></div>
+  </div>
+</div>
+<script src="js/data.js"></script>
+<script>
+const hk = n => n ? 'HK$' + n.toLocaleString('en-HK') : '價錢待補';
+const gap = o => [...new Set(o.map(x => x.ct))].map(c => { const f = k => o.find(x => x.ct === c && x.kind === k).price, n = f('天然鑽'), l = f('人工鑽');
+  return `<p class="gap">${c}：人工鑽平 ${hk(n - l)}，即平 ${Math.round((n - l) / n * 100)}%</p>`; }).join('');
+
+const GALLERIES = [];
+const regGal = (imgs, caption, alt) => {
+  const id = GALLERIES.length;
+  GALLERIES.push({ imgs, caption, alt });
+  return id;
+};
+const renderBrandGal = (raw, caption, alt, size) => {
+  const imgs = Array.isArray(raw) ? raw : (raw ? [raw] : []);
+  if (!imgs.length) return '';
+  const gid = regGal(imgs, caption, alt);
+  const thumbs = imgs.length > 1
+    ? `<div class="thumbs">${imgs.map((src, i) => `<button type="button" class="thumb${i === 0 ? ' on' : ''}" data-gid="${gid}" data-idx="${i}" aria-label="第 ${i + 1} 張"><img src="${src}" alt="${alt} (${i + 1})" loading="lazy"></button>`).join('')}</div>`
+    : '';
+  return `<div class="bgal${size ? ' ' + size : ''}" data-gid="${gid}" data-cur="0">
+    <div class="bgal-main" data-open="${gid}" title="點擊放大檢視">
+      <img src="${imgs[0]}" alt="${alt}" loading="lazy">
+      <span class="bgal-badge">${imgs.length > 1 ? `1 / ${imgs.length} ` : ''}放大</span>
+    </div>${thumbs}
+    <p class="cap">${caption}${imgs.length > 1 ? `（共 ${imgs.length} 張，可切換或點擊放大）` : '（點擊放大）'}</p>
+  </div>`;
+};
+
+document.getElementById('off').innerHTML = OFFICIAL.map(b => `<h3>${b.brand}</h3><table>${b.items.map(([n, d, u, i]) =>
+  `<tr><td>${n}${renderBrandGal(i, `${b.brand} 品牌官網相，並非我哋嘅貨`, `${b.brand} ${n} 官網相`, 'sm')}</td><td>${d}</td><td><a href="${u}" target="_blank" rel="noopener noreferrer">官網</a></td></tr>`
+).join('')}</table>`).join('');
+
+document.getElementById('list').innerHTML = ITEMS.map(p => {
+  const bImgs = p.brandImgs || p.brandImg;
+  const ownGid = (!bImgs && p.img) ? regGal([p.img], `${p.name} — ${p.caption}`, p.name) : -1;
+  const leftMedia = bImgs
+    ? renderBrandGal(bImgs, `${p.brand} 品牌官網參考相，並非我哋嘅貨`, `${p.brand} ${p.name} 官網相`, 'lg')
+    : (p.img
+      ? `<img class="own" src="${p.img}" alt="${p.name}" data-open="${ownGid}" title="點擊放大檢視"><p class="cap">${p.caption}（點擊放大）</p>`
+      : '<div class="none">相片待補</div>');
+  return `<article>
+  <div>${leftMedia}</div>
+  <div><h2>${p.name}</h2><dl>
+    ${p.brand ? `<dt>對比品牌（天然鑽）</dt><dd>${p.brand}<br><a href="${p.link}" target="_blank" rel="noopener noreferrer">睇 ${p.brand} 官網</a></dd>` : ''}
+    <dt>我哋嘅價錢${p.compare ? '' : '（人工鑽）'}</dt><dd><table>${p.options.map(o => `<tr><td>${o.name}</td><td>${hk(o.price)}</td></tr>`).join('')}</table>${p.compare ? gap(p.options) : ''}</dd>
+    <dt>Details</dt><dd>${p.details.join('、')}</dd>
+  </dl></div></article>`;
+}).join('');
+
+/* Inline gallery switcher & swipe */
+const setInline = (gal, idx) => {
+  const gid = +gal.dataset.gid;
+  const g = GALLERIES[gid];
+  if (!g || g.imgs.length < 2) return;
+  const n = (idx + g.imgs.length) % g.imgs.length;
+  gal.dataset.cur = n;
+  gal.querySelector('.bgal-main img').src = g.imgs[n];
+  gal.querySelector('.bgal-badge').textContent = `${n + 1} / ${g.imgs.length} 放大`;
+  gal.querySelectorAll('.thumb').forEach((b, i) => b.classList.toggle('on', i === n));
+};
+
+/* Lightbox */
+const lb = document.getElementById('lb');
+const lbImg = document.getElementById('lb-img');
+const lbCap = document.getElementById('lb-cap');
+const lbCnt = document.getElementById('lb-cnt');
+const lbThumbs = document.getElementById('lb-thumbs');
+const lbPrev = lb.querySelector('.lb-prev');
+const lbNext = lb.querySelector('.lb-next');
+let curGid = -1, curIdx = 0;
+
+const showLb = (gid, idx) => {
+  const g = GALLERIES[gid];
+  if (!g) return;
+  curGid = gid;
+  curIdx = (idx + g.imgs.length) % g.imgs.length;
+  lbImg.src = g.imgs[curIdx];
+  lbImg.alt = `${g.alt} (${curIdx + 1}/${g.imgs.length})`;
+  lbCap.textContent = g.caption;
+  const multi = g.imgs.length > 1;
+  lbCnt.textContent = multi ? `${curIdx + 1} / ${g.imgs.length}` : '';
+  lbPrev.hidden = lbNext.hidden = !multi;
+  lbThumbs.innerHTML = multi ? g.imgs.map((src, i) =>
+    `<button type="button" class="thumb${i === curIdx ? ' on' : ''}" data-lb-idx="${i}" aria-label="第 ${i + 1} 張"><img src="${src}" alt=""></button>`
+  ).join('') : '';
+  lb.hidden = false;
+  document.body.style.overflow = 'hidden';
+  const active = lbThumbs.querySelector('.thumb.on');
+  if (active && active.scrollIntoView) active.scrollIntoView({ inline: 'center', block: 'nearest' });
+};
+
+const closeLb = () => {
+  lb.hidden = true;
+  document.body.style.overflow = '';
+};
+
+let skipClick = false;
+document.addEventListener('click', e => {
+  if (skipClick) { skipClick = false; return; }
+  const th = e.target.closest('.bgal .thumb');
+  if (th) { setInline(th.closest('.bgal'), +th.dataset.idx); return; }
+  const op = e.target.closest('[data-open]');
+  if (op) {
+    const gid = +op.dataset.open;
+    const gal = op.closest('.bgal');
+    showLb(gid, gal ? +gal.dataset.cur : 0);
+    return;
+  }
+  const lth = e.target.closest('[data-lb-idx]');
+  if (lth) { showLb(curGid, +lth.dataset.lbIdx); return; }
+  if (e.target.closest('.lb-prev')) { showLb(curGid, curIdx - 1); return; }
+  if (e.target.closest('.lb-next')) { showLb(curGid, curIdx + 1); return; }
+  if (e.target.closest('.lb-close') || e.target === lb || e.target.classList.contains('lb-stage')) closeLb();
+});
+
+document.addEventListener('keydown', e => {
+  if (lb.hidden) return;
+  if (e.key === 'Escape') closeLb();
+  else if (e.key === 'ArrowLeft') showLb(curGid, curIdx - 1);
+  else if (e.key === 'ArrowRight') showLb(curGid, curIdx + 1);
+});
+
+let tx = 0, ty = 0, swGal = null;
+document.addEventListener('touchstart', e => {
+  const t = e.changedTouches[0];
+  tx = t.clientX; ty = t.clientY;
+  swGal = lb.hidden ? e.target.closest('.bgal-main') : null;
+}, { passive: true });
+document.addEventListener('touchend', e => {
+  const t = e.changedTouches[0];
+  const dx = t.clientX - tx, dy = t.clientY - ty;
+  if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy)) return;
+  const dir = dx < 0 ? 1 : -1;
+  if (!lb.hidden) { showLb(curGid, curIdx + dir); }
+  else if (swGal) {
+    const gal = swGal.closest('.bgal');
+    setInline(gal, +gal.dataset.cur + dir);
+    skipClick = true;
+    setTimeout(() => { skipClick = false; }, 350);
+  }
+}, { passive: true });
+</script>
+</body>
+</html>

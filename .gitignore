@@ -1,0 +1,7 @@
+# 白名單：只公開前台。_admin 有成本，不可加入
+/*
+!/.gitignore
+!/.nojekyll
+!/index.html
+!/js/
+!/img/
