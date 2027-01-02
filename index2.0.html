@@ -67,7 +67,7 @@ a{color:inherit;text-underline-offset:4px;display:inline-block;padding:6px 0;tou
 <body>
 <main>
 <h1>天然鑽與人工鑽 Case Study</h1>
-<p class="intro">標明「品牌官網參考相」嘅係品牌正貨參考圖，我哋嘅貨並非品牌出品。頁面價錢全部係我哋嘅售價；除咗寫明「天然鑽」或寶石／純金款，其他鑽石均為培育鑽石。品牌官網 link 俾大家對比。</p>
+<p class="intro">頁面價錢全部係我哋嘅售價；除咗寫明「天然鑽」或寶石／純金款，其他鑽石均為培育鑽石。品牌官網 link 俾大家對比。</p>
 <div id="filters" class="filters" aria-label="按品牌篩選"></div>
 <div id="list"></div>
 </main>
@@ -133,7 +133,7 @@ const renderList = () => {
     const bImgs = p.brandImgs || p.brandImg;
     const ownGid = (!bImgs && p.img) ? regGal([p.img], `${p.name} — ${p.caption}`, p.name) : -1;
     const leftMedia = bImgs
-      ? renderBrandGal(bImgs, `${p.brand} 品牌官網參考相，並非我哋嘅貨`, `${p.brand} ${p.name} 官網相`)
+      ? renderBrandGal(bImgs, `${p.brand} 品牌官網參考相`, `${p.brand} ${p.name} 官網相`)
       : (p.img
         ? `<img class="own" src="${p.img}" alt="${p.name}" data-open="${ownGid}" title="點擊放大檢視"><p class="cap">${p.caption}（點擊放大）</p>`
         : '<div class="none">相片待補</div>');

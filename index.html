@@ -75,7 +75,7 @@ a{color:inherit;text-underline-offset:4px;display:inline-block;padding:6px 0;tou
 <body>
 <main>
 <h1>天然鑽與人工鑽 Case Study</h1>
-<p class="intro">標明「品牌官網相」嘅係品牌正貨參考圖，我哋嘅貨並非品牌出品。頁面價錢全部係我哋嘅售價；除咗寫明「天然鑽」，其他都係人工鑽。品牌官網 link 俾大家對比。</p>
+<p class="intro">頁面價錢全部係我哋嘅售價；除咗寫明「天然鑽」，其他都係人工鑽。品牌官網 link 俾大家對比。</p>
 <div id="list"></div>
 <section class="off"><h2>其他品牌官網正貨</h2><p class="intro">以下只係品牌正貨資料，取自官網簡介。實際價錢請睇官網。</p><div id="off"></div></section>
 </main>
@@ -121,14 +121,14 @@ const renderBrandGal = (raw, caption, alt, size) => {
 };
 
 document.getElementById('off').innerHTML = OFFICIAL.map(b => `<h3>${b.brand}</h3><table>${b.items.map(([n, d, u, i]) =>
-  `<tr><td>${n}${renderBrandGal(i, `${b.brand} 品牌官網相，並非我哋嘅貨`, `${b.brand} ${n} 官網相`, 'sm')}</td><td>${d}</td><td><a href="${u}" target="_blank" rel="noopener noreferrer">官網</a></td></tr>`
+  `<tr><td>${n}${renderBrandGal(i, `${b.brand} 品牌官網相`, `${b.brand} ${n} 官網相`, 'sm')}</td><td>${d}</td><td><a href="${u}" target="_blank" rel="noopener noreferrer">官網</a></td></tr>`
 ).join('')}</table>`).join('');
 
 document.getElementById('list').innerHTML = ITEMS.map(p => {
   const bImgs = p.brandImgs || p.brandImg;
   const ownGid = (!bImgs && p.img) ? regGal([p.img], `${p.name} — ${p.caption}`, p.name) : -1;
   const leftMedia = bImgs
-    ? renderBrandGal(bImgs, `${p.brand} 品牌官網參考相，並非我哋嘅貨`, `${p.brand} ${p.name} 官網相`, 'lg')
+    ? renderBrandGal(bImgs, `${p.brand} 品牌官網參考相`, `${p.brand} ${p.name} 官網相`, 'lg')
     : (p.img
       ? `<img class="own" src="${p.img}" alt="${p.name}" data-open="${ownGid}" title="點擊放大檢視"><p class="cap">${p.caption}（點擊放大）</p>`
       : '<div class="none">相片待補</div>');
