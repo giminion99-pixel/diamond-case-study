@@ -1,5 +1,6 @@
-/* 前台完整版內容（index2.0.html）。price 是售價；成本只放 _admin/costs.js，不可寫在這裡。
-   img/brand/ 是品牌官網參考相，並非我哋嘅貨。 */
+/* 前台完整版內容（index2.0.html）。price 是售價；成本只放 _admin/costs.js，不可寫在這裡。 */
+const WA_NUMBER = ''; /* 待填：你的 UK WhatsApp 號碼（例：447700900123，唔使加 + 號） */
+const PROMO_TEXT = '情人節早鳥活動｜優惠：滿 HK$4,000 減 HK$320；滿 HK$8,000 減 HK$980；滿 HK$15,000 減 HK$1,550。1月18日前落訂，落訂鎖定金價，目標農曆新年前收到。（金價每天浮動，價格會更新）所有想新年、情人節前收到可以最後衝刺✨🎁';
 const V = 'https://www.vancleefarpels.com/hk/zh/collections/jewelry/alhambra/';
 
 const ITEMS = [
@@ -252,6 +253,7 @@ const ITEMS = [
     name: '海藍寶石和鑽石戒指',
     brand: 'Chaumet',
     link: 'https://www.chaumet.com/zh-hk/products/white-gold-ring-aquamarine-and-diamonds-083297',
+    brandImgs: ['img/brand/chaumet-aquamarine-1.jpg'],
     options: [
       { id: 'ch2a', name: '主石 0.6 卡（培育海藍寶）', price: 12600 },
       { id: 'ch2b', name: '主石 1 卡（培育海藍寶）', price: 13700 }

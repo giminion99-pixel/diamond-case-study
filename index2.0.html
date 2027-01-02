@@ -4,27 +4,43 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>天然鑽與人工鑽 Case Study（完整版 2.0）</title>
+<title>首飾｜天然鑽與人工鑽 Case Study</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:rgba(10,31,68,.1)}
 html{overflow-x:clip;-webkit-text-size-adjust:100%}
 body{margin:0;overflow-x:clip;background:#fff;color:#0A1F44;font:17px/1.65 "PingFang HK","Microsoft JhengHei",system-ui,sans-serif}
-main{max-width:1040px;margin:auto;padding:40px max(20px,env(safe-area-inset-right)) max(72px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left))}
+.marquee{position:sticky;top:0;z-index:100;background:#0A1F44;color:#fff;overflow:hidden;white-space:nowrap;padding:max(9px,env(safe-area-inset-top)) 0 9px;font-size:14px;line-height:1.4;border-bottom:1px solid rgba(255,255,255,.12)}
+.marquee-track{display:inline-flex;align-items:center;will-change:transform;animation:mq 32s linear infinite}
+.marquee:hover .marquee-track,.marquee:active .marquee-track{animation-play-state:paused}
+.marquee-item{display:inline-block;padding-right:56px}
+@keyframes mq{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.marquee{white-space:normal;padding:10px 16px}.marquee-track{animation:none;display:block}.marquee-item:last-child{display:none}}
+main{max-width:1040px;margin:auto;padding:32px max(20px,env(safe-area-inset-right)) max(72px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left))}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
 h1,h2{font-family:"Songti TC","PMingLiU",serif;font-weight:500;line-height:1.3;margin:0}
-h1{font-size:36px}h2{font-size:28px}
-.intro{margin:12px 0 0}
-.filters{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 4px}
+h1{font-size:34px}h2{font-size:26px}
+.pages{display:inline-flex;background:#f3f0e8;border:1px solid #ddd8cd;border-radius:999px;padding:3px;gap:3px}
+.ptab{display:inline-flex;align-items:center;justify-content:center;min-width:86px;min-height:40px;padding:6px 18px;border-radius:999px;text-decoration:none;color:#0A1F44;font-size:15px;font-weight:500;transition:background .15s,color .15s;touch-action:manipulation}
+.ptab.on{background:#0A1F44;color:#fff}
+.ptab:not(.on):hover{background:rgba(10,31,68,.08)}
+.intro{margin:12px 0 0;color:#2b3a55}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 4px}
 .fbtn{border:1px solid #d4cfc3;background:#fff;color:#0A1F44;font:inherit;font-size:14px;padding:7px 14px;border-radius:999px;cursor:pointer;touch-action:manipulation;transition:background .15s,color .15s,border-color .15s}
 .fbtn.on{background:#0A1F44;color:#fff;border-color:#0A1F44}
 article{display:grid;grid-template-columns:1fr 1fr;gap:40px;padding:40px 0;border-bottom:1px solid #ddd8cd}
+.info{display:flex;flex-direction:column}
 img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
 .own{cursor:zoom-in;touch-action:manipulation}
-.cap{font-size:14px;color:#5a6275;margin:8px 0 0}
-dl{margin:18px 0 0}dt{font-size:14px;color:#5a6275}dd{margin:0 0 16px;overflow-wrap:anywhere}
+dl{margin:16px 0 0}dt{font-size:14px;color:#5a6275}dd{margin:0 0 16px;overflow-wrap:anywhere}
 table{border-collapse:collapse;width:100%}td{padding:8px 0;border-bottom:1px solid #ece8df}td:last-child{text-align:right;font-weight:600;white-space:nowrap}
 .none{aspect-ratio:1;display:grid;place-items:center;background:#f6f3ec;color:#5a6275;border:1px solid #ece8df}
 .gap{margin:10px 0 0;color:#0A1F44;font-weight:500}
 a{color:inherit;text-underline-offset:4px;display:inline-block;padding:6px 0;touch-action:manipulation}
+.cta-row{display:flex;justify-content:flex-end;margin-top:auto;padding-top:12px}
+.btn-wa{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 24px;border-radius:6px;background:#0A1F44;color:#fff;text-decoration:none;font-size:15px;font-weight:600;letter-spacing:.04em;transition:background .15s,transform .1s;touch-action:manipulation}
+.btn-wa:hover{background:#163266}
+.btn-wa:active{transform:scale(.98)}
+.btn-wa svg{width:18px;height:18px;fill:currentColor;flex:0 0 auto}
 .bgal{margin-top:0}
 .bgal-main{position:relative;display:block;width:100%;border:1px solid #ece8df;background:#fff;cursor:zoom-in;touch-action:pan-y;user-select:none}
 .bgal-main img{object-fit:contain;background:#fff}
@@ -34,6 +50,11 @@ a{color:inherit;text-underline-offset:4px;display:inline-block;padding:6px 0;tou
 .thumb img{width:100%;height:100%;object-fit:contain;background:#fff}
 .thumb.on{border-color:#0A1F44}
 .thumb:hover{border-color:#5a6275}
+.custom-box{margin-top:44px;padding:28px 24px;background:#faf8f4;border:1px solid #ddd8cd;border-radius:8px;text-align:center}
+.custom-box h2{font-size:22px;margin-bottom:10px}
+.custom-box p{margin:0 0 18px;color:#2b3a55}
+.custom-help{margin-top:16px!important;margin-bottom:0!important;font-size:15px;color:#5a6275!important}
+.custom-help a{color:#0A1F44;font-weight:600;padding:2px 0}
 .lb{position:fixed;inset:0;z-index:1000;height:100dvh;background:rgba(10,31,68,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:max(56px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));overscroll-behavior:contain;touch-action:none}
 .lb[hidden]{display:none}
 .lb-stage{position:relative;display:flex;align-items:center;justify-content:center;width:100%;max-width:860px;flex:1;min-height:0}
@@ -51,12 +72,19 @@ a{color:inherit;text-underline-offset:4px;display:inline-block;padding:6px 0;tou
 .lb-thumbs .thumb.on{border-color:#fff}
 @media(max-width:700px){
   body{font-size:16px}
-  main{padding:24px max(16px,env(safe-area-inset-right)) max(56px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
-  h1{font-size:28px}h2{font-size:23px}
-  .filters{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:6px;margin:18px 0 0}
+  main{padding:20px max(16px,env(safe-area-inset-right)) max(56px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+  .topbar{flex-direction:column;align-items:stretch;gap:14px}
+  h1{font-size:26px}h2{font-size:22px}
+  .pages{display:grid;grid-template-columns:1fr 1fr;width:100%}
+  .ptab{min-height:44px;font-size:15px}
+  .filters{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:6px;margin:16px 0 0}
   .fbtn{flex:0 0 auto;padding:8px 14px}
   article{grid-template-columns:1fr;gap:20px;padding:28px 0}
   .thumb{width:52px;height:52px}
+  .cta-row{justify-content:stretch}
+  .cta-row .btn-wa{width:100%}
+  .custom-box{padding:24px 18px;margin-top:32px}
+  .custom-box .btn-wa{width:100%}
   .lb-img{max-width:94vw;max-height:58dvh}
   .lb-cap{font-size:14px}
   .lb-thumbs{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:2px 4px}
@@ -65,11 +93,21 @@ a{color:inherit;text-underline-offset:4px;display:inline-block;padding:6px 0;tou
 </style>
 </head>
 <body>
+<div class="marquee" role="region" aria-label="最新優惠公告">
+  <div class="marquee-track" id="marquee-track"></div>
+</div>
 <main>
-<h1>天然鑽與人工鑽 Case Study</h1>
-<p class="intro">頁面價錢全部係我哋嘅售價；除咗寫明「天然鑽」或寶石／純金款，其他鑽石均為培育鑽石。品牌官網 link 俾大家對比。</p>
-<div id="filters" class="filters" aria-label="按品牌篩選"></div>
-<div id="list"></div>
+  <div class="topbar">
+    <h1>天然鑽與人工鑽 Case Study</h1>
+    <nav class="pages" aria-label="頁面切換">
+      <a class="ptab on" href="index2.0.html" aria-current="page">首飾</a>
+      <a class="ptab" href="chowsangsang.html">周生生</a>
+    </nav>
+  </div>
+  <p class="intro">頁面價錢全部係我哋嘅售價；除咗寫明「天然鑽」或寶石／純金款，其他鑽石均為培育鑽石。品牌官網 link 俾大家對比。</p>
+  <div id="filters" class="filters" aria-label="按品牌篩選"></div>
+  <div id="list"></div>
+  <section class="custom-box" id="custom-box"></section>
 </main>
 <div id="lb" class="lb" hidden role="dialog" aria-modal="true" aria-label="相片放大檢視">
   <button type="button" class="lb-btn lb-close" aria-label="關閉">&times;</button>
@@ -93,6 +131,26 @@ const gap = o => [...new Set(o.map(x => x.ct))].map(c => {
   return `<p class="gap">${c}：培育鑽平 ${hk(n - l)}，即平 ${Math.round((n - l) / n * 100)}%</p>`;
 }).join('');
 
+const waUrl = msg => {
+  const num = (typeof WA_NUMBER === 'string' ? WA_NUMBER : '').replace(/\D/g, '');
+  return `https://wa.me/${num}?text=${encodeURIComponent(msg)}`;
+};
+const WA_SVG = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3.7 29l6.4-1.7c1.8 1 3.8 1.5 5.9 1.5 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-1.9 0-3.7-.5-5.3-1.5l-.4-.2-3.8 1 1-3.7-.2-.4c-1.1-1.7-1.7-3.7-1.7-5.8 0-5.8 4.7-10.5 10.5-10.5S26.6 10 26.6 15.8 21.8 26.4 16 26.4zm5.8-7.8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.5-1.6-.9-.8-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.6.1-.1.3-.4.5-.5.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.2-.7-1.7-1-2.3-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1.1 2.8 1.2 3c.2.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.9-.8 2.1-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg>';
+
+/* Marquee */
+document.getElementById('marquee-track').innerHTML =
+  `<span class="marquee-item">${PROMO_TEXT}</span><span class="marquee-item" aria-hidden="true">${PROMO_TEXT}</span>`;
+
+/* Bottom custom inquiry box */
+const quoteMsg = '你好！上面暫時搵唔到我想搵嘅款，想問下 quote（或者非品牌純石款式），唔該！';
+const helpMsg = '你好！我有問題想查詢，唔該！';
+document.getElementById('custom-box').innerHTML = `
+  <h2>搵唔到心水款式？</h2>
+  <p>如果上面無你想要嘅款，你可以 WhatsApp 問我 quote，睇下我朋友有冇出（非品牌純石亦可）。</p>
+  <a class="btn-wa" href="${waUrl(quoteMsg)}" target="_blank" rel="noopener noreferrer">${WA_SVG}WhatsApp 問價</a>
+  <p class="custom-help">如需協助，歡迎 <a href="${waUrl(helpMsg)}" target="_blank" rel="noopener noreferrer">WhatsApp</a> 聯絡我們</p>
+`;
+
 const GALLERIES = [];
 const regGal = (imgs, caption, alt) => {
   const id = GALLERIES.length;
@@ -111,7 +169,6 @@ const renderBrandGal = (raw, caption, alt) => {
       <img src="${imgs[0]}" alt="${alt}" loading="lazy">
       <span class="bgal-badge">${imgs.length > 1 ? `1 / ${imgs.length} ` : ''}放大</span>
     </div>${thumbs}
-    <p class="cap">${caption}${imgs.length > 1 ? `（共 ${imgs.length} 張，可切換或點擊放大）` : '（點擊放大）'}</p>
   </div>`;
 };
 
@@ -131,20 +188,23 @@ const renderList = () => {
   const shown = activeBrand === 'ALL' ? ITEMS : ITEMS.filter(p => (p.brand || '其他款式') === activeBrand);
   document.getElementById('list').innerHTML = shown.map(p => {
     const bImgs = p.brandImgs || p.brandImg;
-    const ownGid = (!bImgs && p.img) ? regGal([p.img], `${p.name} — ${p.caption}`, p.name) : -1;
+    const ownGid = (!bImgs && p.img) ? regGal([p.img], p.name, p.name) : -1;
     const leftMedia = bImgs
-      ? renderBrandGal(bImgs, `${p.brand} 品牌官網參考相`, `${p.brand} ${p.name} 官網相`)
+      ? renderBrandGal(bImgs, p.name, `${p.brand || ''} ${p.name}`.trim())
       : (p.img
-        ? `<img class="own" src="${p.img}" alt="${p.name}" data-open="${ownGid}" title="點擊放大檢視"><p class="cap">${p.caption}（點擊放大）</p>`
+        ? `<img class="own" src="${p.img}" alt="${p.name}" data-open="${ownGid}" title="點擊放大檢視">`
         : '<div class="none">相片待補</div>');
     const priceLabel = p.compare ? '我哋嘅價錢' : (p.noDia ? '我哋嘅價錢' : '我哋嘅價錢（培育鑽／寶石）');
+    const orderMsg = `你好！我想查詢訂制：\n款式：${p.name}${p.brand ? `\n參考品牌：${p.brand}` : ''}${p.link ? `\n參考連結：${p.link}` : ''}`;
     return `<article>
     <div>${leftMedia}</div>
-    <div><h2>${p.name}</h2><dl>
+    <div class="info"><h2>${p.name}</h2><dl>
       ${p.brand ? `<dt>對比品牌（正貨參考）</dt><dd>${p.brand}<br><a href="${p.link}" target="_blank" rel="noopener noreferrer">睇 ${p.brand} 官網</a></dd>` : ''}
       <dt>${priceLabel}</dt><dd><table>${p.options.map(o => `<tr><td>${o.name}</td><td>${hk(o.price)}</td></tr>`).join('')}</table>${p.compare ? gap(p.options) : ''}</dd>
       <dt>Details</dt><dd>${p.details.join('、')}</dd>
-    </dl></div></article>`;
+    </dl>
+    <div class="cta-row"><a class="btn-wa" href="${waUrl(orderMsg)}" target="_blank" rel="noopener noreferrer">${WA_SVG}訂制</a></div>
+    </div></article>`;
   }).join('');
 };
 
