@@ -193,6 +193,12 @@ const ITEMS = [
     name: 'Vintage Alhambra 手鏈，5 枚四葉幸運圖騰（鐳射款）',
     brand: 'Van Cleef & Arpels',
     link: V + 'vcarp3jk00---vintage-alhambra-bracelet-5-motifs.html',
+    brandImgs: [
+      'img/brand/vca-vintage-guilloche-1.jpg',
+      'img/brand/vca-vintage-guilloche-2.jpg',
+      'img/brand/vca-vintage-guilloche-3.jpg',
+      'img/brand/vca-vintage-guilloche-4.jpg'
+    ],
     options: [
       { id: 'vca6w', name: '鐳射款 18K 白金版', price: 19880 },
       { id: 'vca6y', name: '鐳射款 18K 黃金版', price: 18880 }
