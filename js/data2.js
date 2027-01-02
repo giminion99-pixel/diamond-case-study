@@ -297,46 +297,47 @@ const ITEMS = [
 ];
 
 /* ===== 周生生系列（chowsangsang.html）===== */
+const cssSeq = (p, n) => Array.from({ length: n }, (_, i) => `img/chowsangsang/${p}-${i + 1}.jpg`);
 const CSS_ITEMS = [
   {
     name: 'Sanrio characters「Hello Kitty」999.9 黃金金片掛飾',
     sku: '96944D', series: 'Sanrio characters',
-    imgs: ['img/chowsangsang/sanrio-hellokitty.jpg'],
+    imgs: cssSeq('sanrio-hellokitty', 7),
     options: [{ id: 'css1', name: '999.9 黃金金片連角色掛飾禮盒', price: 640 }],
     details: ['999.9 足金（約 0.10 克）', '彩繪塗色工藝', '附 Hello Kitty 保護掛飾套及精美禮盒']
   },
   {
     name: 'Sanrio characters「Kerokerokeroppi」999.9 黃金金片掛飾',
     sku: '96949D', series: 'Sanrio characters',
-    imgs: ['img/chowsangsang/sanrio-keroppi.jpg'],
+    imgs: cssSeq('sanrio-keroppi', 7),
     options: [{ id: 'css2', name: '999.9 黃金金片連角色掛飾禮盒', price: 640 }],
     details: ['999.9 足金（約 0.10 克）', '彩繪塗色工藝', '附 Kerokerokeroppi 保護掛飾套及精美禮盒']
   },
   {
     name: 'Sanrio characters「My Melody」999.9 黃金金片掛飾',
     sku: '96945D', series: 'Sanrio characters',
-    imgs: ['img/chowsangsang/sanrio-mymelody.jpg'],
+    imgs: cssSeq('sanrio-mymelody', 7),
     options: [{ id: 'css3', name: '999.9 黃金金片連角色掛飾禮盒', price: 640 }],
     details: ['999.9 足金（約 0.10 克）', '彩繪塗色工藝', '附 My Melody 保護掛飾套及精美禮盒']
   },
   {
     name: 'Sanrio characters「Pochacco」999.9 黃金金片掛飾',
     sku: '96948D', series: 'Sanrio characters',
-    imgs: ['img/chowsangsang/sanrio-pochacco.jpg'],
+    imgs: cssSeq('sanrio-pochacco', 7),
     options: [{ id: 'css4', name: '999.9 黃金金片連角色掛飾禮盒', price: 640 }],
     details: ['999.9 足金（約 0.10 克）', '彩繪塗色工藝', '附 Pochacco 保護掛飾套及精美禮盒']
   },
   {
     name: 'Sanrio characters「Kuromi」999.9 黃金金片掛飾',
     sku: '96946D', series: 'Sanrio characters',
-    imgs: ['img/chowsangsang/sanrio-kuromi.jpg'],
+    imgs: cssSeq('sanrio-kuromi', 7),
     options: [{ id: 'css5', name: '999.9 黃金金片連角色掛飾禮盒', price: 640 }],
     details: ['999.9 足金（約 0.10 克）', '彩繪塗色工藝', '附 Kuromi 保護掛飾套及精美禮盒']
   },
   {
     name: 'Sanrio characters「Cinnamoroll」999.9 黃金金片掛飾',
     sku: '96947D', series: 'Sanrio characters',
-    imgs: ['img/chowsangsang/sanrio-cinnamoroll.jpg'],
+    imgs: cssSeq('sanrio-cinnamoroll', 7),
     options: [{ id: 'css6', name: '999.9 黃金金片連角色掛飾禮盒', price: 640 }],
     details: ['999.9 足金（約 0.10 克）', '彩繪塗色工藝', '附 Cinnamoroll 保護掛飾套及精美禮盒']
   }
